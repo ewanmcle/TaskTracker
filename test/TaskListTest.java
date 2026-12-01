@@ -9,18 +9,22 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+/**
+ * Tests the list operations of TaskListHandler (adding, finding, changing, sorting, filtering).
+ * (The old TaskList class was replaced by TaskListHandler.)
+ */
 class TaskListTest {
 
 	@TempDir
 	Path tempDir;
 
 	private String dbFile;
-	private TaskList list;
+	private TaskListHandler list;
 
 	@BeforeEach
 	void open() {
 		dbFile = tempDir.resolve("tasks.db").toString();
-		list = new TaskList(dbFile);
+		list = new TaskListHandler(dbFile);
 	}
 
 	@AfterEach
@@ -32,10 +36,19 @@ class TaskListTest {
 		return new task(name, "desc", by, due, task.Priority.MEDIUM);
 	}
 
-	private TaskList reopen() {
+	private TaskListHandler reopen() {
 		list.close();
-		list = new TaskList(dbFile);
+		list = new TaskListHandler(dbFile);
 		return list;
+	}
+
+	// the handler gives back new objects each time, so compare by id
+	private ArrayList<Integer> ids(ArrayList<task> tasks) {
+		ArrayList<Integer> result = new ArrayList<Integer>();
+		for (task t : tasks) {
+			result.add(t.getId());
+		}
+		return result;
 	}
 
 	@Test
@@ -49,30 +62,31 @@ class TaskListTest {
 		task t = make("A", "ewan", null);
 		list.addTask(t);
 		assertTrue(t.getId() > 0);
-		assertSame(t, list.findById(t.getId()));
+		task found = list.getTaskById(t.getId());
+		assertNotNull(found);
+		assertEquals("A", found.getField(task.Field.NAME));
 		assertEquals(1, reopen().size());
 	}
 
 	@Test
+	void addFromPartsReturnsSavedTask() {
+		task t = list.addTask("A", "d", "ewan", LocalDate.of(2026, 12, 1), task.Priority.HIGH);
+		assertTrue(t.getId() > 0);
+		assertEquals(task.Priority.HIGH, list.getTaskById(t.getId()).getField(task.Field.PRIORITY));
+	}
+
+	@Test
 	void addNullThrows() {
-		assertThrows(IllegalArgumentException.class, () -> list.addTask(null));
+		assertThrows(IllegalArgumentException.class, () -> list.addTask((task) null));
 	}
 
 	@Test
-	void addSameTaskTwiceThrows() {
-		task t = make("A", "ewan", null);
-		list.addTask(t);
-		assertThrows(IllegalArgumentException.class, () -> list.addTask(t));
-		assertEquals(1, list.size());
+	void getTaskByIdMissingReturnsNull() {
+		assertNull(list.getTaskById(999));
 	}
 
 	@Test
-	void findByIdMissingReturnsNull() {
-		assertNull(list.findById(999));
-	}
-
-	@Test
-	void removeTaskDeletesFromListAndDatabase() {
+	void removeTaskDeletesFromDatabase() {
 		task t = make("A", "ewan", null);
 		list.addTask(t);
 		assertTrue(list.removeTask(t.getId()));
@@ -81,14 +95,19 @@ class TaskListTest {
 	}
 
 	@Test
-	void markCompleteSaves() {
+	void changeStatusSetsAndClearsDateFinished() {
 		task t = make("A", "ewan", null);
 		list.addTask(t);
-		assertTrue(list.markComplete(t.getId()));
-		assertFalse(list.markComplete(999));
-		task loaded = reopen().findById(t.getId());
-		assertTrue(loaded.isCompleted());
-		assertEquals(LocalDate.now(), loaded.getDateFinished());
+		assertTrue(list.changeStatus(t.getId(), task.Status.COMPLETE));
+		assertFalse(list.changeStatus(999, task.Status.COMPLETE));
+		task loaded = reopen().getTaskById(t.getId());
+		assertEquals(task.Status.COMPLETE, loaded.getField(task.Field.STATUS));
+		assertEquals(LocalDate.now(), loaded.getField(task.Field.DATE_FINISHED));
+
+		assertTrue(list.changeStatus(t.getId(), task.Status.WIP));
+		loaded = list.getTaskById(t.getId());
+		assertEquals(task.Status.WIP, loaded.getField(task.Field.STATUS));
+		assertNull(loaded.getField(task.Field.DATE_FINISHED));
 	}
 
 	@Test
@@ -97,21 +116,19 @@ class TaskListTest {
 		list.addTask(t);
 		assertTrue(list.assignTask(t.getId(), "sam"));
 		assertFalse(list.assignTask(999, "sam"));
-		assertEquals("sam", reopen().findById(t.getId()).getAssignedTo());
+		assertEquals("sam", reopen().getTaskById(t.getId()).getField(task.Field.ASSIGNED_TO));
 	}
 
 	@Test
-	void updateTaskSavesSetterChanges() {
+	void changeFieldSaves() {
 		task t = make("A", "ewan", null);
 		list.addTask(t);
-		t.setName("Renamed");
-		t.setPriority(task.Priority.HIGH);
-		assertTrue(list.updateTask(t));
-		assertFalse(list.updateTask(null));
-		assertFalse(list.updateTask(make("not added", "ewan", null)));
-		task loaded = reopen().findById(t.getId());
-		assertEquals("Renamed", loaded.getName());
-		assertEquals(task.Priority.HIGH, loaded.getPriority());
+		assertTrue(list.changeField(t.getId(), task.Field.NAME, "Renamed"));
+		assertTrue(list.changeField(t.getId(), task.Field.PRIORITY, task.Priority.HIGH));
+		assertFalse(list.changeField(999, task.Field.NAME, "x"));
+		task loaded = reopen().getTaskById(t.getId());
+		assertEquals("Renamed", loaded.getField(task.Field.NAME));
+		assertEquals(task.Priority.HIGH, loaded.getField(task.Field.PRIORITY));
 	}
 
 	@Test
@@ -123,44 +140,76 @@ class TaskListTest {
 	}
 
 	@Test
-	void getTasksForUserIncludesCreatedAndAssigned() {
+	void filterByTextIgnoresCase() {
 		task mine = make("Mine", "ewan", null);
-		task assignedToMe = make("Theirs", "sam", null);
-		task other = make("Other", "sam", null);
+		task theirs = make("Theirs", "sam", null);
 		list.addTask(mine);
-		list.addTask(assignedToMe);
-		list.addTask(other);
-		list.assignTask(assignedToMe.getId(), "ewan");
-
-		ArrayList<task> result = list.getTasksForUser("ewan");
-		assertEquals(2, result.size());
-		assertTrue(result.contains(mine));
-		assertTrue(result.contains(assignedToMe));
+		list.addTask(theirs);
+		ArrayList<task> result = list.filterBy(task.Field.CREATED_BY, "EWAN");
+		assertEquals(1, result.size());
+		assertEquals(mine.getId(), result.get(0).getId());
 	}
 
 	@Test
-	void filterByCompletion() {
+	void filterByStatusAndNull() {
 		task a = make("A", "ewan", null);
 		task b = make("B", "ewan", null);
 		list.addTask(a);
 		list.addTask(b);
-		list.markComplete(a.getId());
-		assertEquals(1, list.filterByCompletion(true).size());
-		assertSame(a, list.filterByCompletion(true).get(0));
-		assertSame(b, list.filterByCompletion(false).get(0));
+		list.changeStatus(a.getId(), task.Status.COMPLETE);
+		list.assignTask(b.getId(), "sam");
+
+		ArrayList<task> done = list.filterBy(task.Field.STATUS, task.Status.COMPLETE);
+		assertEquals(1, done.size());
+		assertEquals(a.getId(), done.get(0).getId());
+
+		ArrayList<task> unassigned = list.filterBy(task.Field.ASSIGNED_TO, null);
+		assertEquals(1, unassigned.size());
+		assertEquals(a.getId(), unassigned.get(0).getId());
 	}
 
 	@Test
-	void sortByDueDatePutsNoDateLast() {
+	void sortByDueDatePutsNoDateFirstWhenAscending() {
 		task late = make("Late", "ewan", LocalDate.of(2026, 12, 20));
 		task none = make("None", "ewan", null);
 		task early = make("Early", "ewan", LocalDate.of(2026, 12, 1));
 		list.addTask(late);
 		list.addTask(none);
 		list.addTask(early);
-		ArrayList<task> sorted = list.getTasksSortedByDueDate();
-		assertSame(early, sorted.get(0));
-		assertSame(late, sorted.get(1));
-		assertSame(none, sorted.get(2));
+
+		ArrayList<task> ascending = list.sortBy(task.Field.DUE_DATE, true);
+		assertEquals(none.getId(), ascending.get(0).getId());
+		assertEquals(early.getId(), ascending.get(1).getId());
+		assertEquals(late.getId(), ascending.get(2).getId());
+
+		ArrayList<task> descending = list.sortBy(task.Field.DUE_DATE, false);
+		assertEquals(late.getId(), descending.get(0).getId());
+		assertEquals(early.getId(), descending.get(1).getId());
+		assertEquals(none.getId(), descending.get(2).getId());
+	}
+
+	@Test
+	void sortByPriorityUsesEnumOrder() {
+		task high = new task("H", "d", "ewan", null, task.Priority.HIGH);
+		task low = new task("L", "d", "ewan", null, task.Priority.LOW);
+		task medium = new task("M", "d", "ewan", null, task.Priority.MEDIUM);
+		list.addTask(high);
+		list.addTask(low);
+		list.addTask(medium);
+		ArrayList<Integer> order = ids(list.sortBy(task.Field.PRIORITY, true));
+		assertEquals(low.getId(), (int) order.get(0));
+		assertEquals(medium.getId(), (int) order.get(1));
+		assertEquals(high.getId(), (int) order.get(2));
+	}
+
+	@Test
+	void sortByNameIgnoresCase() {
+		task b = make("banana", "ewan", null);
+		task a = make("Apple", "ewan", null);
+		list.addTask(b);
+		list.addTask(a);
+		ArrayList<task> sorted = list.sortBy(task.Field.NAME, true);
+		assertEquals(a.getId(), sorted.get(0).getId());
+		assertEquals(b.getId(), sorted.get(1).getId());
 	}
 }

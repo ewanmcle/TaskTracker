@@ -9,18 +9,22 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+/**
+ * Checks that TaskListHandler saves tasks to the SQLite file and reads them back correctly.
+ * (The old TaskDatabase class was merged into TaskListHandler.)
+ */
 class TaskDatabaseTest {
 
 	@TempDir
 	Path tempDir;
 
 	private String dbFile;
-	private TaskDatabase db;
+	private TaskListHandler db;
 
 	@BeforeEach
 	void open() {
 		dbFile = tempDir.resolve("test.db").toString();
-		db = new TaskDatabase(dbFile);
+		db = new TaskListHandler(dbFile);
 	}
 
 	@AfterEach
@@ -30,67 +34,65 @@ class TaskDatabaseTest {
 
 	@Test
 	void startsEmpty() {
-		assertTrue(db.loadAll().isEmpty());
+		assertTrue(db.getAllTasks().isEmpty());
+		assertTrue(db.isEmpty());
 	}
 
 	@Test
 	void insertGivesIdsAndRoundTripsEveryField() {
 		task a = new task("A", "first", "ewan", LocalDate.of(2026, 12, 1), task.Priority.LOW);
 		task b = new task("B", null, "sam", null, task.Priority.HIGH);
-		db.insert(a);
-		db.insert(b);
+		db.addTask(a);
+		db.addTask(b);
 		assertTrue(a.getId() > 0);
 		assertTrue(b.getId() > a.getId());
 
-		ArrayList<task> loaded = db.loadAll();
+		ArrayList<task> loaded = db.getAllTasks();
 		assertEquals(2, loaded.size());
 		task la = loaded.get(0);
 		assertEquals(a.getId(), la.getId());
-		assertEquals("A", la.getName());
-		assertEquals("first", la.getDescription());
-		assertEquals("ewan", la.getCreatedBy());
-		assertEquals("ewan", la.getAssignedTo());
-		assertEquals(a.getDateCreated(), la.getDateCreated());
-		assertNull(la.getDateFinished());
-		assertEquals(LocalDate.of(2026, 12, 1), la.getDueDate());
-		assertEquals(task.Priority.LOW, la.getPriority());
-		assertEquals(task.Status.NOT_STARTED, la.getStatus());
+		assertEquals("A", la.getField(task.Field.NAME));
+		assertEquals("first", la.getField(task.Field.DESCRIPTION));
+		assertEquals("ewan", la.getField(task.Field.CREATED_BY));
+		assertNull(la.getField(task.Field.ASSIGNED_TO));
+		assertEquals(a.getField(task.Field.DATE_CREATED), la.getField(task.Field.DATE_CREATED));
+		assertNull(la.getField(task.Field.DATE_FINISHED));
+		assertEquals(LocalDate.of(2026, 12, 1), la.getField(task.Field.DUE_DATE));
+		assertEquals(task.Priority.LOW, la.getField(task.Field.PRIORITY));
+		assertEquals(task.Status.NOT_STARTED, la.getField(task.Field.STATUS));
 
 		task lb = loaded.get(1);
-		assertNull(lb.getDescription());
-		assertNull(lb.getDueDate());
-		assertEquals(task.Priority.HIGH, lb.getPriority());
+		assertNull(lb.getField(task.Field.DESCRIPTION));
+		assertNull(lb.getField(task.Field.DUE_DATE));
+		assertEquals(task.Priority.HIGH, lb.getField(task.Field.PRIORITY));
 	}
 
 	@Test
-	void updateSavesChanges() {
-		task t = new task("A", "d", "ewan", null, task.Priority.MEDIUM);
-		db.insert(t);
-		t.setName("A2");
-		t.setAssignedTo("sam");
-		t.markComplete();
-		db.update(t);
+	void changesAreSaved() {
+		task t = db.addTask("A", "d", "ewan", null, task.Priority.MEDIUM);
+		db.changeField(t.getId(), task.Field.NAME, "A2");
+		db.assignTask(t.getId(), "sam");
+		db.changeStatus(t.getId(), task.Status.COMPLETE);
 
-		task loaded = db.loadAll().get(0);
-		assertEquals("A2", loaded.getName());
-		assertEquals("sam", loaded.getAssignedTo());
-		assertEquals(task.Status.COMPLETE, loaded.getStatus());
-		assertEquals(LocalDate.now(), loaded.getDateFinished());
+		task loaded = db.getTaskById(t.getId());
+		assertEquals("A2", loaded.getField(task.Field.NAME));
+		assertEquals("sam", loaded.getField(task.Field.ASSIGNED_TO));
+		assertEquals(task.Status.COMPLETE, loaded.getField(task.Field.STATUS));
+		assertEquals(LocalDate.now(), loaded.getField(task.Field.DATE_FINISHED));
 	}
 
 	@Test
 	void deleteRemovesRow() {
-		task t = new task("A", "d", "ewan", null, task.Priority.MEDIUM);
-		db.insert(t);
-		db.delete(t.getId());
-		assertTrue(db.loadAll().isEmpty());
+		task t = db.addTask("A", "d", "ewan", null, task.Priority.MEDIUM);
+		assertTrue(db.removeTask(t.getId()));
+		assertTrue(db.getAllTasks().isEmpty());
 	}
 
 	@Test
 	void dataSurvivesReopening() {
-		db.insert(new task("A", "d", "ewan", null, task.Priority.MEDIUM));
+		db.addTask("A", "d", "ewan", null, task.Priority.MEDIUM);
 		db.close();
-		db = new TaskDatabase(dbFile);
-		assertEquals(1, db.loadAll().size());
+		db = new TaskListHandler(dbFile);
+		assertEquals(1, db.getAllTasks().size());
 	}
 }
