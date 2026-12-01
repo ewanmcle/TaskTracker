@@ -4,6 +4,8 @@ import java.time.LocalDate;
 
 import org.junit.jupiter.api.Test;
 
+import model.task;
+
 class TaskTest {
 
 	private task makeTask(LocalDate due) {

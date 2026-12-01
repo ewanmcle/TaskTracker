@@ -1,4 +1,10 @@
+package controller;
+
 import javax.swing.JOptionPane;
+
+import model.User;
+import model.UserDatabaseHandler;
+import view.AccountCreationWindow;
 
 /**
  * AccountCreationFunctionality is what the buttons on the account creation window do.

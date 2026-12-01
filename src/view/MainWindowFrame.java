@@ -1,3 +1,5 @@
+package view;
+
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
@@ -25,6 +27,10 @@ import javax.swing.KeyStroke;
 import javax.swing.ListSelectionModel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
+
+import controller.MainWindowFunctionality;
+import model.TaskListHandler;
+import model.UserDatabaseHandler;
 
 /**
  * The main window: a table of tasks with buttons to add, edit, change and delete them.

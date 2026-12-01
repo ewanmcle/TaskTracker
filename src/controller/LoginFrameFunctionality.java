@@ -1,4 +1,14 @@
+package controller;
+
 import javax.swing.JOptionPane;
+
+import model.TaskListHandler;
+import model.User;
+import model.UserDatabaseHandler;
+import view.AccountCreationWindow;
+import view.LoginFrame;
+import view.MainWindowFrame;
+import view.Theme;
 
 /**
  * LoginFrameFunctionality is what the buttons on the login window do.

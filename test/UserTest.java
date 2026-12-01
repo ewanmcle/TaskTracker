@@ -9,6 +9,8 @@ import java.time.LocalDate;
 
 import org.junit.jupiter.api.Test;
 
+import model.User;
+
 class UserTest {
 
 	@Test

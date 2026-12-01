@@ -1,3 +1,5 @@
+package view;
+
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.Frame;
@@ -14,6 +16,10 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
+
+import controller.AccountCreationFunctionality;
+import model.User;
+import model.UserDatabaseHandler;
 
 /**
  * Pop-up window for making a new account.

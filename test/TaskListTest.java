@@ -9,6 +9,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import model.TaskListHandler;
+import model.task;
+
 /**
  * Tests the list operations of TaskListHandler (adding, finding, changing, sorting, filtering).
  * (The old TaskList class was replaced by TaskListHandler.)

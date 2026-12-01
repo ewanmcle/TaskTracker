@@ -9,6 +9,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import model.TaskListHandler;
+import model.task;
+
 /**
  * Checks that TaskListHandler saves tasks to the SQLite file and reads them back correctly.
  * (The old TaskDatabase class was merged into TaskListHandler.)

@@ -1,6 +1,17 @@
+package controller;
+
 import java.util.ArrayList;
 
 import javax.swing.JOptionPane;
+
+import model.TaskListHandler;
+import model.User;
+import model.UserDatabaseHandler;
+import model.task;
+import view.LoginFrame;
+import view.MainWindowFrame;
+import view.TaskForm;
+import view.Theme;
 
 /**
  * MainWindowFunctionality is what the buttons, menus and controls on the main window do.

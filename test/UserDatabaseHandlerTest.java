@@ -8,6 +8,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import model.User;
+import model.UserDatabaseHandler;
+
 /**
  * Tests UserDatabaseHandler: signing up, logging in, and the rest of the users table.
  * Each test gets its own SQLite file in a temp folder, so the real tasktracker.db is never touched.

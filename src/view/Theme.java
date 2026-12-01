@@ -1,3 +1,5 @@
+package view;
+
 import java.awt.Color;
 import java.awt.Window;
 import java.util.prefs.Preferences;

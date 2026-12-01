@@ -33,3 +33,10 @@
 /TaskForm.class
 /TaskListHandler.class
 /UserDatabaseHandler.class
+/MainWindowFunctionalityTest$FakeMainWindow.class
+/MainWindowFunctionalityTest.class
+/UserDatabaseHandlerTest.class
+/app/
+/controller/
+/model/
+/view/

@@ -10,6 +10,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import controller.MainWindowFunctionality;
+import model.TaskListHandler;
+import model.task;
+import view.MainWindowFrame;
+import view.TaskForm;
+
 /**
  * Tests the logic in MainWindowFunctionality.refreshTable(): the Show box, the
  * "My tasks only" box, the Sort by box, and the counts in the status bar.

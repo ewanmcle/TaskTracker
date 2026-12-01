@@ -1,3 +1,5 @@
+package view;
+
 import java.awt.BorderLayout;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
@@ -14,6 +16,10 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.JCheckBox;
 import javax.swing.border.EmptyBorder;
+
+import controller.LoginFrameFunctionality;
+import model.TaskListHandler;
+import model.UserDatabaseHandler;
 
 /**
  * The first window: log in or open the account creation window.

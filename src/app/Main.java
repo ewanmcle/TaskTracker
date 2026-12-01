@@ -1,4 +1,11 @@
+package app;
+
 import java.awt.EventQueue;
+
+import model.TaskListHandler;
+import model.UserDatabaseHandler;
+import view.LoginFrame;
+import view.Theme;
 
 /**
  * Main starts the app. Run this class to open the login window.
