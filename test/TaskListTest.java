@@ -212,4 +212,24 @@ class TaskListTest {
 		assertEquals(a.getId(), sorted.get(0).getId());
 		assertEquals(b.getId(), sorted.get(1).getId());
 	}
+
+	// TaskListHandler doesn't know about users (UserDatabaseHandler does), so it saves any
+	// username it's given. The app only offers real usernames in the Assign list, so this
+	// can't happen through the UI. This test pins down that behavior so a change to it is noticed.
+	@Test
+	void assignTaskAcceptsAUsernameThatDoesNotExist() {
+		task t = make("A", "ewan", null);
+		list.addTask(t);
+		assertTrue(list.assignTask(t.getId(), "ghost"));
+		assertEquals("ghost", reopen().getTaskById(t.getId()).getField(task.Field.ASSIGNED_TO));
+	}
+
+	@Test
+	void assignTaskToNullUnassigns() {
+		task t = make("A", "ewan", null);
+		list.addTask(t);
+		list.assignTask(t.getId(), "sam");
+		assertTrue(list.assignTask(t.getId(), null));
+		assertNull(list.getTaskById(t.getId()).getField(task.Field.ASSIGNED_TO));
+	}
 }
