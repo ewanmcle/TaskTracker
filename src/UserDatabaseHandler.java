@@ -17,7 +17,7 @@ import java.util.ArrayList;
  * It only works with User objects. It doesn't know about task or TaskListHandler,
  * and they don't know about it.
  *
- * It uses the same database file as TaskListHandler (tasks.db) but has its own connection and its own table.
+ * It uses the same database file as TaskListHandler (tasktracker.db) but has its own connection and its own table.
  * Passwords come in as plain text and get hashed in here before they are saved,
  * so only the hash is ever stored. Nothing outside this class needs to know about hashing.
  */
@@ -25,9 +25,9 @@ public class UserDatabaseHandler {
 
     private Connection connection;
 
-    // uses the default database file (tasks.db)
+    // uses the default database file (tasktracker.db)
     public UserDatabaseHandler() {
-        this("tasks.db");
+        this("tasktracker.db");
     }
 
     // uses a different database file, handy for JUnit tests

@@ -9,7 +9,7 @@ import java.util.ArrayList;
 
 /**
  * TaskListHandler is the only class that stores and changes tasks.
- * The tasks live only in the SQLite database (tasks.db), which it reaches through JDBC.
+ * The tasks live only in the SQLite database (tasktracker.db), which it reaches through JDBC.
  * Nothing keeps a list of tasks in memory: every method asks the database, and the methods
  * that give back tasks build a brand new ArrayList from the database rows each time.
  *
@@ -23,9 +23,9 @@ public class TaskListHandler {
 
     private Connection connection;
 
-    // uses the default database file (tasks.db)
+    // uses the default database file (tasktracker.db)
     public TaskListHandler() {
-        this("tasks.db");
+        this("tasktracker.db");
     }
 
     // uses a different database file, handy for JUnit tests

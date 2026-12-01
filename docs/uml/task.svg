@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="596pt" height="549pt"
+ viewBox="0.00 0.00 596.00 549.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:c2pa="http://c2pa.org/manifest">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 531)">
+
+
+<g id="node1" class="node">
+
+<polygon fill="#ffffff" stroke="transparent" points="0,-215 0,-513 560,-513 560,-215 0,-215"/>
+<polygon fill="#d5dbe0" stroke="transparent" points="0,-486 0,-513 560,-513 560,-486 0,-486"/>
+<polygon fill="none" stroke="#111417" points="0,-486 0,-513 560,-513 560,-486 0,-486"/>
+<text text-anchor="start" x="264.5" y="-497.4" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-weight="bold" font-size="12.00" fill="#111417">task</text>
+<polygon fill="none" stroke="#111417" points="0,-383 0,-486 560,-486 560,-383 0,-383"/>
+<text text-anchor="start" x="6" y="-470.4" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">&#45; taskId: int</text>
+<text text-anchor="start" x="6" y="-457.4" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">&#45; dateCreated: LocalDate</text>
+<text text-anchor="start" x="6" y="-444.4" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">&#45; dateFinished: LocalDate</text>
+<text text-anchor="start" x="6" y="-431.4" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">&#45; dueDate: LocalDate</text>
+<text text-anchor="start" x="6" y="-418.4" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">&#45; priority: Priority</text>
+<text text-anchor="start" x="6" y="-405.4" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">&#45; status: Status</text>
+<text text-anchor="start" x="6" y="-392.4" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">&#45; textValues: HashMap&lt;Field, String&gt;</text>
+<polygon fill="none" stroke="#111417" points="0,-215 0,-383 560,-383 560,-215 0,-215"/>
+<text text-anchor="start" x="6" y="-367.4" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">+ task(name: String, description: String, createdBy: String,</text>
+<text text-anchor="start" x="49.34" y="-354.4" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">dueDate: LocalDate, priority: Priority)</text>
+<text text-anchor="start" x="6" y="-341.4" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">+ task(taskId: int, name: String, description: String, createdBy: String,</text>
+<text text-anchor="start" x="49.34" y="-328.4" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">assignedTo: String, dateCreated: LocalDate,</text>
+<text text-anchor="start" x="49.34" y="-315.4" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">dateFinished: LocalDate, dueDate: LocalDate, priority: Priority,</text>
+<text text-anchor="start" x="49.34" y="-302.4" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">status: Status)</text>
+<text text-anchor="start" x="6" y="-289.4" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">+ getId(): int</text>
+<text text-anchor="start" x="6" y="-276.4" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">+ setId(taskId: int): void</text>
+<text text-anchor="start" x="6" y="-263.4" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">+ getField(field: Field): Object</text>
+<text text-anchor="start" x="6" y="-250.4" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">+ setField(field: Field, value: Object): void</text>
+<text text-anchor="start" x="6" y="-237.4" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">+ getFieldAsText(field: Field): String</text>
+<text text-anchor="start" x="6" y="-224.4" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">+ toString(): String</text>
+</g>
+
+<g id="node2" class="node">
+
+<polygon fill="#ffffff" stroke="transparent" points="94.5,-39 94.5,-126 191.5,-126 191.5,-39 94.5,-39"/>
+<polygon fill="#eef1f3" stroke="transparent" points="95,-89.5 95,-125.5 192,-125.5 192,-89.5 95,-89.5"/>
+<polygon fill="none" stroke="#111417" points="95,-89.5 95,-125.5 192,-125.5 192,-89.5 95,-89.5"/>
+<text text-anchor="start" x="104" y="-111.5" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.00" fill="#5b6670">«enumeration»</text>
+<text text-anchor="start" x="102" y="-99.9" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-weight="bold" font-size="12.00" fill="#111417">task.Status</text>
+<polygon fill="none" stroke="#111417" points="95,-38.5 95,-89.5 192,-89.5 192,-38.5 95,-38.5"/>
+<text text-anchor="start" x="101" y="-73.9" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">NOT_STARTED</text>
+<text text-anchor="start" x="101" y="-60.9" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">WIP</text>
+<text text-anchor="start" x="101" y="-47.9" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">COMPLETE</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="#111417" d="M204.3,-208.57C189.4,-178.16 174.96,-148.7 163.84,-126.01"/>
+<ellipse fill="none" stroke="#111417" cx="205.88" cy="-211.78" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="node3" class="node">
+
+<polygon fill="#ffffff" stroke="transparent" points="224,-39 224,-126 336,-126 336,-39 224,-39"/>
+<polygon fill="#eef1f3" stroke="transparent" points="224,-89.5 224,-125.5 336,-125.5 336,-89.5 224,-89.5"/>
+<polygon fill="none" stroke="#111417" points="224,-89.5 224,-125.5 336,-125.5 336,-89.5 224,-89.5"/>
+<text text-anchor="start" x="240.5" y="-111.5" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.00" fill="#5b6670">«enumeration»</text>
+<text text-anchor="start" x="231" y="-99.9" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-weight="bold" font-size="12.00" fill="#111417">task.Priority</text>
+<polygon fill="none" stroke="#111417" points="224,-38.5 224,-89.5 336,-89.5 336,-38.5 224,-38.5"/>
+<text text-anchor="start" x="230" y="-73.9" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">LOW</text>
+<text text-anchor="start" x="230" y="-60.9" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">MEDIUM</text>
+<text text-anchor="start" x="230" y="-47.9" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">HIGH</text>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="#111417" d="M280,-208.19C280,-177.92 280,-148.61 280,-126.01"/>
+<ellipse fill="none" stroke="#111417" cx="280" cy="-211.46" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="node4" class="node">
+
+<polygon fill="#ffffff" stroke="transparent" points="368,0 368,-165 478,-165 478,0 368,0"/>
+<polygon fill="#eef1f3" stroke="transparent" points="368,-128.5 368,-164.5 478,-164.5 478,-128.5 368,-128.5"/>
+<polygon fill="none" stroke="#111417" points="368,-128.5 368,-164.5 478,-164.5 478,-128.5 368,-128.5"/>
+<text text-anchor="start" x="383.5" y="-150.5" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10.00" fill="#5b6670">«enumeration»</text>
+<text text-anchor="start" x="385" y="-138.9" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-weight="bold" font-size="12.00" fill="#111417">task.Field</text>
+<polygon fill="none" stroke="#111417" points="368,0.5 368,-128.5 478,-128.5 478,0.5 368,0.5"/>
+<text text-anchor="start" x="374" y="-112.9" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">NAME</text>
+<text text-anchor="start" x="374" y="-99.9" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">DESCRIPTION</text>
+<text text-anchor="start" x="374" y="-86.9" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">CREATED_BY</text>
+<text text-anchor="start" x="374" y="-73.9" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">ASSIGNED_TO</text>
+<text text-anchor="start" x="374" y="-60.9" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">DATE_CREATED</text>
+<text text-anchor="start" x="374" y="-47.9" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">DATE_FINISHED</text>
+<text text-anchor="start" x="374" y="-34.9" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">DUE_DATE</text>
+<text text-anchor="start" x="374" y="-21.9" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">PRIORITY</text>
+<text text-anchor="start" x="374" y="-8.9" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12.00" fill="#111417">STATUS</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="#111417" d="M358.95,-208.69C366.59,-193.75 374.13,-179.02 381.19,-165.22"/>
+<ellipse fill="none" stroke="#111417" cx="357.35" cy="-211.81" rx="3.2" ry="3.2"/>
+</g>
+</g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkYTA3ODZkMC05OTE2LTRiZjktYTEzMi1mYmVlMWY4ZmFkMTgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaA6ZCiaMZbGUGIfldAN8CtsAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkOThiYWU1ZC04YzZjLTRjMTctYTk3YS1mMzg3MmVmYWU2ZDZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoyPgUeC62rFh8YBLLzoi18QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggJLMwo1c9PJqsalzWmVxZ3jChYUmyBAlcEW0WVn3ujsykZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDe5ssuCzrbToxV0nUYtpn4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIA6ow910d3OZ2OTkCvqxaIAZ7AWOSTRbNU/7hRUtri3cZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSWfZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmRhMDc4NmQwLTk5MTYtNGJmOS1hMTMyLWZiZWUxZjhmYWQxOC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjllZDdmM2M4LTIwNDctNDQ2MC05ODhjLWNjNzJjMjA1YTcwMHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAkszCjVz08mqxqXNaZXFneMKFhSbIECVwRbRZWfe6OzKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggjvsvCfSi2siZUboIqrnHoxDFFNgfaTpL+boxdHYzwYiiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggpC2l2P/kJ97gw74WwVAIyXHj02awRaxMar+FwnA+iVR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLNFuKJoM+ckeT1A6lSWoEHBp4Jh7fwXM/aBsoJ34gOS8FRNc5dpuFgdGZ4f+FeSjbF7gUfOAOb3+fpQz+RpPK8=</c2pa:manifest></metadata></svg>
